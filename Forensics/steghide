@@ -1,0 +1,88 @@
+# Steghide Quick Reference (CTF / Forensics Notes)
+
+## What is Steghide?
+
+**Steghide** is a command-line steganography tool used to **hide or extract data inside image and audio files**.
+
+It is commonly seen in CTFs and forensic challenges where:
+- A file looks normal (usually a `.jpg`, `.jpeg`, `.bmp`, `.wav`, or `.au`)
+- But contains hidden embedded data
+- The challenge hints that "there is more than meets the eye"
+
+---
+
+# Supported File Types
+
+Steghide commonly works with:
+
+- **JPEG / JPG**
+- **BMP**
+- **WAV**
+- **AU**
+
+> Note: It is **not typically used for PNG** files. If the file is a PNG, other tools like `zsteg`, `binwalk`, or `strings` may be better first choices.
+
+---
+
+# Installation (Kali Linux)
+
+Steghide is usually already available in Kali, but if not:
+
+```bash
+sudo apt update
+sudo apt install steghide
+
+
+# Identify the file
+-  file hidden.jpg
+
+
+# Check if a file may contain hidden data
+-  steghide info file.jpg
+
+What it does:
+* Checks whether Steghide recognizes the file format
+* Tells you if embedded data may exist
+* May prompt for a passphrase if one is required
+
+# Extract hidden data from a file
+-  steghide extract -sf file.jpg
+
+* If successful, Steghide will usually say something like:
+-  wrote extracted data to "secret.txt"
+
+
+# Embed (hide) a file inside another file
+-  steghide embed -cf cover.jpg -ef secret.txt
+
+What it does:
+-cf = cover file (the carrier image/audio file)
+-ef = embed file (the hidden file you want to store inside it)
+
+
+# Common Commands
+
+* Check file info
+-  steghide info hidden.jpg
+
+* Extract hidden data
+-  steghide extract -sf hidden.jpg
+ - wrote extracted data to "secret.txt"
+
+* Embed hidden data
+-   steghide embed -cf cover.jpg -ef secret.txt
+
+* Use a known passphrase
+-   steghide extract -sf hidden.jpg -p password123
+
+
+# Important Flags
+| Flag  | Meaning                                     |
+| ----- | ------------------------------------------- |
+| `-sf` | Stego file (file containing hidden data)    |
+| `-cf` | Cover file (carrier file used to hide data) |
+| `-ef` | Embedded file (the hidden file to store)    |
+| `-p`  | Passphrase                                  |
+| `-q`  | Quiet mode                                  |
+
+
