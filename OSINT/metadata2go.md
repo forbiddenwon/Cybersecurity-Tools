@@ -57,6 +57,7 @@ Metadata2Go is a free, browser-based online tool for extracting, viewing, and re
 ### 🌐 **Online Tools:**
 
 - **Metadata2Go:** https://www.metadata2go.com
+- **Metadata Remover (browser-local alternative):** https://metadataremover.ai/metadata-viewer — inspect image metadata without uploading the file; corroborate metadata before relying on it as evidence.
 - **Jeffrey's Image Metadata Viewer:** http://exif.regex.info/exif.cgi
 - **EXIF Data Viewer:** https://exifdata.com
 - **Get-IPTC Photo Metadata:** http://www.get-iptc.org
